@@ -1,0 +1,449 @@
+{
+  "batch_id": "fictional-career-v3",
+  "application_plans": [
+    {
+      "job_key": "example labs|ex 001|",
+      "company": "Example Labs",
+      "role": "Junior Analyst",
+      "source": "synthetic/employer/EX-001",
+      "answers": {
+        "degree": {
+          "answer": "MSc",
+          "status": "verified_fact",
+          "sources": [
+            "synthetic/transcript"
+          ]
+        },
+        "project": {
+          "answer": "Completed a synthetic forecasting evaluation",
+          "status": "evidence_draft_review_required",
+          "decision_mode": "deterministic",
+          "sources": [
+            "synthetic/project-log"
+          ]
+        }
+      },
+      "eligibility": [
+        {
+          "fact": "degree",
+          "status": "met",
+          "essential": true,
+          "candidate_source": "synthetic/transcript",
+          "candidate_sources": [
+            "synthetic/transcript"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        },
+        {
+          "fact": "project",
+          "status": "met",
+          "essential": false,
+          "candidate_source": "synthetic/project-log",
+          "candidate_sources": [
+            "synthetic/project-log"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        }
+      ],
+      "tool_trace": [
+        "verify_posting",
+        "check_sponsorship",
+        "audit_cv_evidence",
+        "resolve_answers"
+      ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "resolved",
+          "value": "offered",
+          "sources": [
+            "synthetic/employer/visa"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "resolved",
+          "value": "MSc",
+          "sources": [
+            "synthetic/transcript"
+          ],
+          "ignored": 0
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
+      "sponsorship": {
+        "employer": "offered",
+        "source": "synthetic/employer/visa",
+        "sources": [
+          "synthetic/employer/visa"
+        ],
+        "future_need": true
+      },
+      "cv_match": {
+        "cv_version": "fictional-v1",
+        "rows": [
+          {
+            "requirement_id": "[\"degree\", {\"equals\": \"MSc\"}]",
+            "fact": "degree",
+            "essential": true,
+            "weight": 2,
+            "requirement_source": "synthetic/employer/requirements",
+            "criterion": {
+              "equals": "MSc"
+            },
+            "status": "met",
+            "reason": "attested_cv_and_candidate_agree_and_meet_requirement",
+            "candidate_sources": [
+              "synthetic/transcript"
+            ],
+            "cv_evidence": [
+              {
+                "id": "CV-EDU-1",
+                "section": "Education",
+                "excerpt": "MSc, Fictional University",
+                "source": "synthetic/cv#education"
+              }
+            ],
+            "cv_claim": {
+              "status": "resolved",
+              "value": "MSc",
+              "sources": [
+                "synthetic/cv#education"
+              ],
+              "ignored": 0
+            },
+            "candidate_claim": {
+              "status": "resolved",
+              "value": "MSc",
+              "sources": [
+                "synthetic/transcript"
+              ],
+              "ignored": 0
+            },
+            "ignored_cv_records": 0
+          },
+          {
+            "requirement_id": "[\"project\", {\"equals\": \"Completed a synthetic forecasting evaluation\"}]",
+            "fact": "project",
+            "essential": false,
+            "weight": 1,
+            "requirement_source": "synthetic/employer/requirements",
+            "criterion": {
+              "equals": "Completed a synthetic forecasting evaluation"
+            },
+            "status": "unknown",
+            "reason": "cv_missing_or_unverified",
+            "candidate_sources": [
+              "synthetic/project-log"
+            ],
+            "cv_evidence": [],
+            "cv_claim": {
+              "status": "missing_or_unverified",
+              "value": null,
+              "sources": [],
+              "ignored": 0
+            },
+            "candidate_claim": {
+              "status": "resolved",
+              "value": "Completed a synthetic forecasting evaluation",
+              "sources": [
+                "synthetic/project-log"
+              ],
+              "ignored": 0
+            },
+            "ignored_cv_records": 0
+          }
+        ],
+        "state": "reviewable",
+        "essential_not_met": [],
+        "essential_unknown": [],
+        "coverage_lower_percent": 66.67,
+        "coverage_upper_percent": 100.0,
+        "determinate_percent": 66.67,
+        "policy": {
+          "essential_weight": 2,
+          "optional_weight": 1,
+          "minimum_coverage": 0,
+          "require_essential_cv_evidence": true
+        },
+        "interpretation": "Evidence coverage bounds; not an ATS score, probability of hire, or employer decision."
+      },
+      "status": "ready_for_review"
+    }
+  ],
+  "questions_for_user": [],
+  "review_required": true,
+  "submission_supported": false,
+  "evidence_policy": "Input attestations only; conflicts abstain; optional requirements never block; human review required",
+  "outcome_analytics": {
+    "input_event_count": 9,
+    "deduplicated_event_count": 0,
+    "invalid_event_count": 0,
+    "excluded_conflicting_application_ids": [],
+    "included_applications": [
+      {
+        "application_id": "FICT-0",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-0",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v0",
+        "channel": "Employer site",
+        "status": "rejected",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/0"
+        ],
+        "receipt_evidence": [
+          {
+            "reference": "FICT-R0",
+            "source": "synthetic/receipt/0",
+            "status_date": "2026-01-01"
+          }
+        ],
+        "receipt_state": "attested"
+      },
+      {
+        "application_id": "FICT-1",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-1",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v0",
+        "channel": "Employer site",
+        "status": "offer",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/1"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-2",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-2",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v0",
+        "channel": "Employer site",
+        "status": "rejected",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/2"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-3",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-3",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v0",
+        "channel": "Employer site",
+        "status": "rejected",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/3"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-4",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-4",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v1",
+        "channel": "Employer site",
+        "status": "offer",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/4"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-5",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-5",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v1",
+        "channel": "Employer site",
+        "status": "rejected",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/5"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-6",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-6",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v1",
+        "channel": "Referral",
+        "status": "rejected",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/6"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      },
+      {
+        "application_id": "FICT-7",
+        "company": "Fictional Analytics",
+        "title": "Graduate Analyst",
+        "requisition_id": "FA-7",
+        "role_family": "Data analysis",
+        "cv_version": "fictional-v1",
+        "channel": "Referral",
+        "status": "interview",
+        "status_date": "2026-01-10",
+        "sources": [
+          "synthetic/employer/status/7"
+        ],
+        "receipt_evidence": [],
+        "receipt_state": "not_evidenced"
+      }
+    ],
+    "overall": {
+      "n": 8,
+      "current_status_counts": {
+        "submitted": 0,
+        "assessment": 0,
+        "interview": 1,
+        "offer": 2,
+        "rejected": 5,
+        "withdrawn": 0
+      },
+      "offer_or_rejection_n": 7,
+      "offer_fraction_among_offer_or_rejection": 0.286,
+      "small_sample_suppressed": false
+    },
+    "cohorts": {
+      "role_family": {
+        "Data analysis": {
+          "n": 8,
+          "current_status_counts": {
+            "submitted": 0,
+            "assessment": 0,
+            "interview": 1,
+            "offer": 2,
+            "rejected": 5,
+            "withdrawn": 0
+          },
+          "offer_or_rejection_n": 7,
+          "offer_fraction_among_offer_or_rejection": 0.286,
+          "small_sample_suppressed": false
+        }
+      },
+      "cv_version": {
+        "fictional-v0": {
+          "n": 4,
+          "current_status_counts": {
+            "submitted": 0,
+            "assessment": 0,
+            "interview": 0,
+            "offer": 1,
+            "rejected": 3,
+            "withdrawn": 0
+          },
+          "offer_or_rejection_n": 4,
+          "offer_fraction_among_offer_or_rejection": null,
+          "small_sample_suppressed": true
+        },
+        "fictional-v1": {
+          "n": 4,
+          "current_status_counts": {
+            "submitted": 0,
+            "assessment": 0,
+            "interview": 1,
+            "offer": 1,
+            "rejected": 2,
+            "withdrawn": 0
+          },
+          "offer_or_rejection_n": 3,
+          "offer_fraction_among_offer_or_rejection": null,
+          "small_sample_suppressed": true
+        }
+      },
+      "channel": {
+        "Employer site": {
+          "n": 6,
+          "current_status_counts": {
+            "submitted": 0,
+            "assessment": 0,
+            "interview": 0,
+            "offer": 2,
+            "rejected": 4,
+            "withdrawn": 0
+          },
+          "offer_or_rejection_n": 6,
+          "offer_fraction_among_offer_or_rejection": 0.333,
+          "small_sample_suppressed": false
+        },
+        "Referral": {
+          "n": 2,
+          "current_status_counts": {
+            "submitted": 0,
+            "assessment": 0,
+            "interview": 1,
+            "offer": 0,
+            "rejected": 1,
+            "withdrawn": 0
+          },
+          "offer_or_rejection_n": 1,
+          "offer_fraction_among_offer_or_rejection": null,
+          "small_sample_suppressed": true
+        }
+      }
+    },
+    "minimum_outcome_sample": 5,
+    "interpretation": "Observed latest statuses only; no inferred milestones, rejection causes, hiring probability, or causal CV/channel comparisons. Fraction excludes ongoing and withdrawn cases."
+  },
+  "batch_readiness": {
+    "workflow": [
+      "verified_open_posting",
+      "eligibility_and_cv_evidence",
+      "prepare_known_answers",
+      "resolve_unknowns",
+      "review_exact_snapshot",
+      "human_handoff",
+      "separately_attested_receipt"
+    ],
+    "batch_limit": 5,
+    "role_count": 1,
+    "status_counts": {
+      "ready_for_review": 1
+    },
+    "consolidated_questions": [],
+    "approval_available": true,
+    "submission_supported": false,
+    "receipt_policy": "Receipt evidence is independent of approval; never infer submission or receipt from a plan."
+  },
+  "review_hash": "4f2414cb2ca26be424809d8f048d6879d75cf55033f22142d7a539f8bddc083a"
+}
