@@ -14,86 +14,177 @@ def hash_report(r):
     return hashlib.sha256(json.dumps(r, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 def verified(f, k='value'):
-    return isinstance(f, dict) and f.get('verified') is True and bool(f.get('source')) and (k in f) and (f[k] not in (None, ''))
+    """A supplied attestation is not an independent verification."""
+    return (isinstance(f, dict) and f.get('verified') is True
+            and isinstance(f.get('source'), str) and bool(f['source'].strip())
+            and k in f and f[k] not in (None, ''))
+
+
+def resolve(raw):
+    """Resolve one claim or a list of attestations without guessing between conflicts."""
+    claims = raw if isinstance(raw, list) else [raw]
+    accepted = [c for c in claims if verified(c)]
+    rejected = len(claims) - len(accepted)
+    groups = {}
+    for claim in accepted:
+        # Canonical JSON preserves distinctions such as boolean versus integer.
+        signature = json.dumps(claim['value'], sort_keys=True, ensure_ascii=False, allow_nan=False)
+        group = groups.setdefault(signature, {'value': claim['value'], 'sources': []})
+        if claim['source'] not in group['sources']:
+            group['sources'].append(claim['source'])
+    sources = sorted(set(c['source'] for c in accepted))
+    if not groups:
+        return {'status': 'missing_or_unverified', 'value': None, 'sources': [], 'ignored': rejected}
+    if len(groups) != 1:
+        return {'status': 'conflict', 'value': None, 'sources': sources, 'ignored': rejected,
+                'alternatives': sorted(groups.values(), key=lambda g: json.dumps(g['value'],sort_keys=True))}
+    return {'status': 'resolved', 'value': next(iter(groups.values()))['value'], 'sources': sources, 'ignored': rejected}
+
+
+def same_job(a, b):
+    if canon(a['company']) != canon(b['company']):
+        return None
+    ar, br = canon(a.get('requisition_id') or ''), canon(b.get('requisition_id') or '')
+    if ar and br:
+        return 'same_requisition' if ar == br else None
+    if canon(a['title']) != canon(b['title']):
+        return None
+    al, bl = canon(a.get('location') or ''), canon(b.get('location') or '')
+    if al and bl and al != bl:
+        return None
+    return 'title_location_alias' if al and bl else 'potential_duplicate_missing_location'
+
+
+def compare_requirement(req, value):
+    """Return met / not_met / unknown; do not coerce ambiguous types."""
+    operations = [op for op in ('equals', 'one_of', 'minimum', 'contains_all') if op in req]
+    if len(operations) != 1:
+        return 'unknown'
+    op = operations[0]
+    if not verified(req, op):
+        return 'unknown'
+    target = req[op]
+    if op == 'equals':
+        match = type(value) is type(target) and value == target
+    elif op == 'one_of':
+        if not isinstance(target, list) or not target:
+            return 'unknown'
+        match = any(type(value) is type(x) and value == x for x in target)
+    elif op == 'minimum':
+        if type(value) not in (int, float) or type(target) not in (int, float):
+            return 'unknown'
+        match = value >= target
+    else:
+        if not isinstance(value, list) or not isinstance(target, list) or not target:
+            return 'unknown'
+        match = all(any(type(v) is type(x) and v == x for v in value) for x in target)
+    return 'met' if match else 'not_met'
+
 
 def plan(data, model=None):
     batch = data['batch_id']
     if not isinstance(batch, str) or not batch.strip():
         raise ValueError('Named batch required')
     facts = data.get('facts', {})
-    history = {key(x) for x in data.get('history', [])}
-    historic_alias = {alias(x) for x in data.get('history', [])}
-    seen = set()
-    seen_alias = set()
-    rows = []
-    questions = []
+    history = list(data.get('history', []))
+    seen = []
+    rows, questions = [], []
     for job in data['jobs']:
-        jid, aid = (key(job), alias(job))
-        row = {'job_key': jid, 'company': job['company'], 'role': job['title'], 'source': job.get('source'), 'answers': {}, 'eligibility': [], 'tool_trace': []}
-        if jid in history or aid in historic_alias or jid in seen or (aid in seen_alias):
-            row.update(status='duplicate_or_previous', tool_trace=['deduplicate'])
+        jid = key(job)
+        row = {'job_key': jid, 'company': job['company'], 'role': job['title'],
+               'source': job.get('source'), 'answers': {}, 'eligibility': [], 'tool_trace': [],
+               'evidence_audit': {}}
+        duplicate = next(((prior, same_job(job, prior)) for prior in history + seen
+                          if same_job(job, prior)), None)
+        if duplicate:
+            prior, reason = duplicate
+            row.update(status='duplicate_or_previous', tool_trace=['deduplicate'],
+                       duplicate_reason=reason, duplicate_of=key(prior))
             rows.append(row)
             continue
-        seen.add(jid)
-        seen_alias.add(aid)
+        seen.append(job)
         blocked = False
         pending = []
 
-        def ask(field, q):
-            pending.append({'job_key': jid, 'field': field, 'question': q})
+        def ask(field, q, reason=None):
+            question = {'job_key': jid, 'field': field, 'question': q}
+            if reason:
+                question['reason'] = reason
+            pending.append(question)
+
+        def candidate(name):
+            result = resolve(facts.get(name, {}))
+            row['evidence_audit'][name] = result
+            return result
+
         row['tool_trace'].append('verify_posting')
-        if job.get('verified') is not True or not job.get('source') or job.get('is_open') is not True:
+        if job.get('verified') is not True or not isinstance(job.get('source'), str) or not job['source'].strip() or job.get('is_open') is not True:
             ask('posting', 'Verify the active employer vacancy')
             blocked = True
         row['tool_trace'].append('check_sponsorship')
-        need = facts.get('future_sponsorship_required', {})
-        offer = job.get('sponsorship', {})
-        row['sponsorship'] = {'employer': offer['value'] if verified(offer) else 'unknown', 'source': offer.get('source') if verified(offer) else None, 'future_need': need.get('value') if verified(need) else None}
-        if not verified(need) or type(need['value']) is not bool:
-            ask('future_sponsorship', 'Confirm future sponsorship need')
-        elif need['value'] and row['sponsorship']['employer'] == 'unavailable':
+        need = candidate('future_sponsorship_required')
+        offer = resolve(job.get('sponsorship', {}))
+        row['evidence_audit']['employer_sponsorship'] = offer
+        employer = offer['value'] if offer['value'] in ('offered', 'unavailable') else 'unknown'
+        row['sponsorship'] = {'employer': employer, 'source': offer['sources'][0] if offer['sources'] else None,
+                              'sources': offer['sources'], 'future_need': need['value']}
+        if type(need['value']) is not bool:
+            ask('future_sponsorship', 'Confirm future sponsorship need', need['status'])
+        elif need['value'] and employer == 'unavailable':
             blocked = True
-        elif need['value'] and row['sponsorship']['employer'] != 'offered':
-            ask('sponsorship', 'Verify vacancy-level sponsorship; a sponsor register is not sufficient')
+        elif need['value'] and employer != 'offered':
+            ask('sponsorship', 'Verify vacancy-level sponsorship; a sponsor register is not sufficient', offer['status'])
         for req in job.get('requirements', []):
-            f = facts.get(req['fact'], {})
-            status = 'unknown'
-            if not verified(req, 'equals') or not verified(f):
-                ask('requirement:' + req['fact'], 'Verify ' + req['fact'])
-            elif type(f['value']) is type(req['equals']) and f['value'] == req['equals']:
-                status = 'met'
-            else:
-                status = 'not_met'
+            name = req['fact']
+            f = candidate(name)
+            status = compare_requirement(req, f['value']) if f['status'] == 'resolved' else 'unknown'
+            essential = req.get('essential', True) is not False
+            if status == 'unknown' and essential:
+                ask('requirement:' + name, 'Verify ' + name, f['status'] if f['status'] != 'resolved' else 'requirement_not_evaluable')
+            elif status == 'not_met' and essential:
                 blocked = True
-            row['eligibility'].append({'fact': req['fact'], 'status': status, 'candidate_source': f.get('source') if verified(f) else None, 'requirement_source': req.get('source')})
+            row['eligibility'].append({'fact': name, 'status': status, 'essential': essential,
+                                       'candidate_source': f['sources'][0] if f['sources'] else None,
+                                       'candidate_sources': f['sources'],
+                                       'requirement_source': req.get('source')})
         row['tool_trace'].append('resolve_answers')
+        ids = set()
         for q in job.get('questions', []):
             qid = q['id']
-            f = facts.get(q.get('fact', ''), {})
-            if q.get('type') == 'fact' and verified(f):
-                row['answers'][qid] = {'answer': f['value'], 'status': 'verified_fact', 'sources': [f['source']]}
-            elif q.get('type') == 'narrative' and q.get('fact_keys') and all((verified(facts.get(k, {})) for k in q['fact_keys'])):
-                options = {k: facts[k] for k in q['fact_keys']}
+            if qid in ids:
+                raise ValueError('Duplicate question ID: ' + str(qid))
+            ids.add(qid)
+            names = [q.get('fact', '')] if q.get('type') == 'fact' else q.get('fact_keys', []) if q.get('type') == 'narrative' else []
+            options = {k: candidate(k) for k in names}
+            if q.get('type') == 'fact' and names and options[names[0]]['status'] == 'resolved':
+                f = options[names[0]]
+                row['answers'][qid] = {'answer': f['value'], 'status': 'verified_fact', 'sources': f['sources']}
+            elif q.get('type') == 'narrative' and options and all(f['status'] == 'resolved' for f in options.values()):
                 order = list(options)
                 mode = 'deterministic'
                 if model:
                     try:
                         val = json.loads(model('Select relevant fact IDs as a JSON array only for this question. Never generate facts. ' + json.dumps({'question': q.get('text', qid), 'evidence': options})))
-                        if isinstance(val, list) and val and all((isinstance(x, str) and x in options for x in val)):
+                        if isinstance(val, list) and val and all(isinstance(x, str) and x in options for x in val):
                             order = list(dict.fromkeys(val))
                             mode = 'model-assisted'
                         else:
                             mode = 'fallback'
                     except Exception:
                         mode = 'fallback'
-                row['answers'][qid] = {'answer': '; '.join((str(options[k]['value']) for k in order)), 'status': 'evidence_draft_review_required', 'decision_mode': mode, 'sources': [options[k]['source'] for k in order]}
+                row['answers'][qid] = {'answer': '; '.join(str(options[k]['value']) for k in order),
+                                       'status': 'evidence_draft_review_required', 'decision_mode': mode,
+                                       'sources': sorted(set(s for k in order for s in options[k]['sources']))}
             else:
-                row['answers'][qid] = {'answer': None, 'status': 'unknown', 'sources': []}
-                ask('question:' + qid, q.get('text', qid))
+                reasons = {k: v['status'] for k, v in options.items() if v['status'] != 'resolved'}
+                row['answers'][qid] = {'answer': None, 'status': 'unknown', 'sources': [], 'unresolved_facts': reasons}
+                ask('question:' + qid, q.get('text', qid), 'conflict' if 'conflict' in reasons.values() else 'missing_or_unverified')
         questions.extend(pending)
         row['status'] = 'blocked' if blocked else 'needs_information' if pending else 'ready_for_review'
         rows.append(row)
-    report = {'batch_id': batch, 'application_plans': rows, 'questions_for_user': questions, 'review_required': True, 'submission_supported': False}
+    report = {'batch_id': batch, 'application_plans': rows, 'questions_for_user': questions,
+              'review_required': True, 'submission_supported': False,
+              'evidence_policy': 'Input attestations only; conflicts abstain; optional requirements never block; human review required'}
     report['review_hash'] = hash_report(report)
     return report
 
