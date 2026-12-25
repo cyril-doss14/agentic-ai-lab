@@ -1,0 +1,138 @@
+{
+  "planner": "deterministic",
+  "tool_trace": [
+    "evaluation",
+    "calibration",
+    "loss_scenarios",
+    "model_card"
+  ],
+  "evidence": {
+    "evaluation": {
+      "n": 200,
+      "defaults": 100,
+      "auc": 0.7663,
+      "brier": 0.2157,
+      "mean_pd": 0.3667,
+      "observed_rate": 0.5,
+      "training_prevalence_baseline": {
+        "n": 200,
+        "defaults": 100,
+        "auc": 0.5,
+        "brier": 0.266,
+        "mean_pd": 0.3733,
+        "observed_rate": 0.5
+      },
+      "calibration_gap": -0.1333
+    },
+    "calibration": [
+      {
+        "bin": "0.0-0.2",
+        "n": 53,
+        "mean_pd": 0.1302,
+        "observed_rate": 0.2075
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 67,
+        "mean_pd": 0.3012,
+        "observed_rate": 0.4627
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 50,
+        "mean_pd": 0.4977,
+        "observed_rate": 0.66
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 25,
+        "mean_pd": 0.6861,
+        "observed_rate": 0.8
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 5,
+        "mean_pd": 0.8464,
+        "observed_rate": 1
+      }
+    ],
+    "loss_scenarios": [
+      {
+        "max_pd": 0.1,
+        "synthetic_retained": 14,
+        "retained_fraction": 0.07,
+        "expected_loss": 3249.77,
+        "illustrative_lgd": 0.45,
+        "observed_defaults": 2
+      },
+      {
+        "max_pd": 0.2,
+        "synthetic_retained": 53,
+        "retained_fraction": 0.265,
+        "expected_loss": 22590.93,
+        "illustrative_lgd": 0.45,
+        "observed_defaults": 11
+      },
+      {
+        "max_pd": 0.3,
+        "synthetic_retained": 88,
+        "retained_fraction": 0.44,
+        "expected_loss": 58686.35,
+        "illustrative_lgd": 0.45,
+        "observed_defaults": 24
+      },
+      {
+        "max_pd": 0.5,
+        "synthetic_retained": 142,
+        "retained_fraction": 0.71,
+        "expected_loss": 134642.8,
+        "illustrative_lgd": 0.45,
+        "observed_defaults": 54
+      },
+      {
+        "max_pd": 1.0,
+        "synthetic_retained": 200,
+        "retained_fraction": 1.0,
+        "expected_loss": 266220.71,
+        "illustrative_lgd": 0.45,
+        "observed_defaults": 100
+      }
+    ],
+    "model_card": {
+      "features": [
+        "dti",
+        "utilization",
+        "missed"
+      ],
+      "train_months": [
+        0,
+        17
+      ],
+      "test_months": [
+        18,
+        23
+      ],
+      "train_n": 600,
+      "synthetic_only": true,
+      "weights": [
+        -0.6300078781786908,
+        0.40036577868219014,
+        0.6168999823261387,
+        0.6649911609993224
+      ],
+      "limitations": [
+        "Synthetic data; no real-world validation",
+        "Fixed assumed LGD; simplistic exposure",
+        "No consumer decisions"
+      ]
+    }
+  },
+  "narrative": [
+    "Held-out synthetic loans: 200; AUC 0.7663, Brier 0.2157; mean PD 0.3667, observed default rate 0.5. [evaluation]",
+    "Compare predicted and observed default frequency per bin; inspect sample counts. [calibration]",
+    "Expected loss is sum(PD × assumed LGD × synthetic EAD); scenarios illustrative, not approval recommendations. [loss_scenarios]",
+    "Logistic model fit on months 0–17 and tested on 18–23 using synthetic data. [model_card]"
+  ],
+  "review_required": true,
+  "disclaimer": "Educational demonstration with synthetic loans only. No real credit decisions or financial advice."
+}

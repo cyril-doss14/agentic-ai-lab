@@ -1,0 +1,52 @@
+{
+  "environment": "synthetic-demo",
+  "incident_count": 1,
+  "incidents": [
+    {
+      "service": "payments",
+      "severity": "P1",
+      "findings": [
+        {
+          "claim": "payments error rate 8.4%; p95 latency 1250 ms.",
+          "evidence": [
+            "MET-01"
+          ]
+        },
+        {
+          "claim": "Recent same-service change is temporally associated; causation unproven.",
+          "evidence": [
+            "CHG-01"
+          ]
+        },
+        {
+          "claim": "Relevant synthetic service logs are available for review.",
+          "evidence": [
+            "LOG-01"
+          ]
+        }
+      ],
+      "decision_mode": "deterministic",
+      "tool_trace": [
+        "detect_anomaly",
+        "correlate_changes",
+        "retrieve_runbook"
+      ],
+      "remediation_proposal": {
+        "action": "rollback_review",
+        "title": "Review rollback with service owner",
+        "checks": [
+          "Validate deployment identifier and service",
+          "Review error traces and compatibility",
+          "Obtain service-owner approval before action"
+        ],
+        "evidence": [
+          "RB-01",
+          "MET-01",
+          "CHG-01"
+        ],
+        "status": "AWAITING_HUMAN_APPROVAL",
+        "executed": false
+      }
+    }
+  ]
+}
