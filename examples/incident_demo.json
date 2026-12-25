@@ -13,9 +13,10 @@
           ]
         },
         {
-          "claim": "Recent same-service change is temporally associated; causation unproven.",
+          "claim": "Recent change candidates rank by declared relationship, timing and deployment type; causation unproven.",
           "evidence": [
-            "CHG-01"
+            "CHG-01",
+            "CHG-02"
           ]
         },
         {
@@ -25,6 +26,39 @@
           ]
         }
       ],
+      "metric_evidence": {
+        "severity": "P1",
+        "error_ratio": 56.0,
+        "latency_ratio": 6.41,
+        "baseline_error_pct": 0.15000000000000002,
+        "baseline_p95_ms": 195.0,
+        "severity_reasons": [
+          "error rate exceeds relative and absolute thresholds",
+          "latency exceeds relative and absolute thresholds"
+        ]
+      },
+      "ranked_change_hypotheses": [
+        {
+          "id": "CHG-01",
+          "service": "payments",
+          "kind": "deployment",
+          "minutes_before_anomaly": 5,
+          "relationship": "same-service",
+          "heuristic_score": 95,
+          "confidence": "hypothesis_only"
+        },
+        {
+          "id": "CHG-02",
+          "service": "identity",
+          "kind": "configuration",
+          "minutes_before_anomaly": 4,
+          "relationship": "declared-dependency",
+          "heuristic_score": 56,
+          "confidence": "hypothesis_only"
+        }
+      ],
+      "causality": "unconfirmed",
+      "uncertainty": "Correlation and declared dependency do not establish causation. Validate traces and change impact.",
       "decision_mode": "deterministic",
       "tool_trace": [
         "detect_anomaly",
@@ -42,11 +76,33 @@
         "evidence": [
           "RB-01",
           "MET-01",
-          "CHG-01"
+          "CHG-01",
+          "CHG-02"
         ],
         "status": "AWAITING_HUMAN_APPROVAL",
         "executed": false
-      }
+      },
+      "additional_anomaly_evidence": []
     }
-  ]
+  ],
+  "policy": {
+    "error_ratio": 3,
+    "error_delta_pct": 1,
+    "latency_ratio": 2,
+    "latency_delta_ms": 100,
+    "p1_error_pct": 5,
+    "p1_latency_ms": 1000,
+    "change_window_minutes": 30
+  },
+  "fixture_evaluation": {
+    "dataset": "six hand-labeled artificial cases",
+    "tp": 3,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "limitations": "Tiny illustrative fixture; no production generalization or calibration established."
+  }
 }

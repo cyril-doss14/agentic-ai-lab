@@ -1,11 +1,18 @@
 {
   "batch_id": "fictional-demo",
   "facts": {
-    "degree": {
-      "value": "MSc",
-      "source": "synthetic/transcript",
-      "verified": true
-    },
+    "degree": [
+      {
+        "value": "MSc",
+        "source": "synthetic/transcript",
+        "verified": true
+      },
+      {
+        "value": "MSc",
+        "source": "synthetic/registrar-letter",
+        "verified": true
+      }
+    ],
     "future_sponsorship_required": {
       "value": true,
       "source": "synthetic/confirmation",

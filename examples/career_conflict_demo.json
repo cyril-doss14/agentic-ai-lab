@@ -1,0 +1,126 @@
+{
+  "batch_id": "fictional-conflict-demo",
+  "application_plans": [
+    {
+      "job_key": "example labs|ex 001|",
+      "company": "Example Labs",
+      "role": "Junior Analyst",
+      "source": "synthetic/employer/EX-001",
+      "answers": {
+        "degree": {
+          "answer": null,
+          "status": "unknown",
+          "sources": [],
+          "unresolved_facts": {
+            "degree": "conflict"
+          }
+        },
+        "project": {
+          "answer": "Completed a synthetic forecasting evaluation",
+          "status": "evidence_draft_review_required",
+          "decision_mode": "deterministic",
+          "sources": [
+            "synthetic/project-log"
+          ]
+        }
+      },
+      "eligibility": [
+        {
+          "fact": "degree",
+          "status": "unknown",
+          "essential": true,
+          "candidate_source": "synthetic/contradicting-record",
+          "candidate_sources": [
+            "synthetic/contradicting-record",
+            "synthetic/registrar-letter",
+            "synthetic/transcript"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        }
+      ],
+      "tool_trace": [
+        "verify_posting",
+        "check_sponsorship",
+        "resolve_answers"
+      ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "resolved",
+          "value": "offered",
+          "sources": [
+            "synthetic/employer/visa"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "conflict",
+          "value": null,
+          "sources": [
+            "synthetic/contradicting-record",
+            "synthetic/registrar-letter",
+            "synthetic/transcript"
+          ],
+          "ignored": 0,
+          "alternatives": [
+            {
+              "value": "BSc",
+              "sources": [
+                "synthetic/contradicting-record"
+              ]
+            },
+            {
+              "value": "MSc",
+              "sources": [
+                "synthetic/transcript",
+                "synthetic/registrar-letter"
+              ]
+            }
+          ]
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
+      "sponsorship": {
+        "employer": "offered",
+        "source": "synthetic/employer/visa",
+        "sources": [
+          "synthetic/employer/visa"
+        ],
+        "future_need": true
+      },
+      "status": "needs_information"
+    }
+  ],
+  "questions_for_user": [
+    {
+      "job_key": "example labs|ex 001|",
+      "field": "requirement:degree",
+      "question": "Verify degree",
+      "reason": "conflict"
+    },
+    {
+      "job_key": "example labs|ex 001|",
+      "field": "question:degree",
+      "question": "degree",
+      "reason": "conflict"
+    }
+  ],
+  "review_required": true,
+  "submission_supported": false,
+  "evidence_policy": "Input attestations only; conflicts abstain; optional requirements never block; human review required",
+  "review_hash": "caecc040ffd676c5c5c558bc814af95b84f9c4e48a84f68af577a57e1b8020a9"
+}

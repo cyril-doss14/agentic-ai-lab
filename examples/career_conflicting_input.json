@@ -1,0 +1,72 @@
+{
+  "batch_id": "fictional-conflict-demo",
+  "facts": {
+    "degree": [
+      {
+        "value": "MSc",
+        "source": "synthetic/transcript",
+        "verified": true
+      },
+      {
+        "value": "MSc",
+        "source": "synthetic/registrar-letter",
+        "verified": true
+      },
+      {
+        "value": "BSc",
+        "source": "synthetic/contradicting-record",
+        "verified": true
+      }
+    ],
+    "future_sponsorship_required": {
+      "value": true,
+      "source": "synthetic/confirmation",
+      "verified": true
+    },
+    "project": {
+      "value": "Completed a synthetic forecasting evaluation",
+      "source": "synthetic/project-log",
+      "verified": true
+    }
+  },
+  "jobs": [
+    {
+      "company": "Example Labs",
+      "title": "Junior Analyst",
+      "location": "Example City",
+      "requisition_id": "EX-001",
+      "verified": true,
+      "is_open": true,
+      "source": "synthetic/employer/EX-001",
+      "sponsorship": {
+        "value": "offered",
+        "source": "synthetic/employer/visa",
+        "verified": true
+      },
+      "requirements": [
+        {
+          "fact": "degree",
+          "equals": "MSc",
+          "source": "synthetic/employer/requirements",
+          "verified": true
+        }
+      ],
+      "questions": [
+        {
+          "id": "degree",
+          "type": "fact",
+          "fact": "degree"
+        },
+        {
+          "id": "project",
+          "type": "narrative",
+          "text": "Relevant project",
+          "fact_keys": [
+            "project"
+          ]
+        }
+      ]
+    }
+  ],
+  "history": []
+}

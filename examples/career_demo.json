@@ -11,6 +11,7 @@
           "answer": "MSc",
           "status": "verified_fact",
           "sources": [
+            "synthetic/registrar-letter",
             "synthetic/transcript"
           ]
         },
@@ -27,7 +28,12 @@
         {
           "fact": "degree",
           "status": "met",
-          "candidate_source": "synthetic/transcript",
+          "essential": true,
+          "candidate_source": "synthetic/registrar-letter",
+          "candidate_sources": [
+            "synthetic/registrar-letter",
+            "synthetic/transcript"
+          ],
           "requirement_source": "synthetic/employer/requirements"
         }
       ],
@@ -36,9 +42,47 @@
         "check_sponsorship",
         "resolve_answers"
       ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "resolved",
+          "value": "offered",
+          "sources": [
+            "synthetic/employer/visa"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "resolved",
+          "value": "MSc",
+          "sources": [
+            "synthetic/registrar-letter",
+            "synthetic/transcript"
+          ],
+          "ignored": 0
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
       "sponsorship": {
         "employer": "offered",
         "source": "synthetic/employer/visa",
+        "sources": [
+          "synthetic/employer/visa"
+        ],
         "future_need": true
       },
       "status": "ready_for_review"
@@ -47,5 +91,6 @@
   "questions_for_user": [],
   "review_required": true,
   "submission_supported": false,
-  "review_hash": "6b5c57b1272e5ce93ad4b578b30e88047033ca84f92f006c261af32acd9e44cd"
+  "evidence_policy": "Input attestations only; conflicts abstain; optional requirements never block; human review required",
+  "review_hash": "f013408908aafaaf4de4da29091631875b13d735b56b2224ff33f9c4b2c476a6"
 }
