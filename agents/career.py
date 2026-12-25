@@ -1,5 +1,6 @@
 """Career evidence resolver and review-only batch planner. Does not submit."""
 import hashlib, json, re
+from .career_insights import cv_audit, funnel, review_summary
 
 def canon(x):
     return re.sub('[^a-z0-9]+', ' ', str(x).casefold()).strip()
@@ -85,8 +86,15 @@ def plan(data, model=None):
     batch = data['batch_id']
     if not isinstance(batch, str) or not batch.strip():
         raise ValueError('Named batch required')
+    batch_limit = data.get('batch_limit',5) if any(x in data for x in ('batch_limit','cv_evidence','application_events')) else None
+    if batch_limit is not None and (type(batch_limit) is not int or not 1 <= batch_limit <= 5 or len(data['jobs'])>batch_limit):
+        raise ValueError('V3 named batches contain at most five roles; split the batch instead of silently dropping roles')
     facts = data.get('facts', {})
     history = list(data.get('history', []))
+    analytics = None
+    if 'application_events' in data:
+        analytics = funnel(data['application_events'], data.get('analytics_min_sample',5), same_job)
+        history.extend(analytics['included_applications'])
     seen = []
     rows, questions = [], []
     for job in data['jobs']:
@@ -147,6 +155,15 @@ def plan(data, model=None):
                                        'candidate_source': f['sources'][0] if f['sources'] else None,
                                        'candidate_sources': f['sources'],
                                        'requirement_source': req.get('source')})
+        if 'cv_evidence' in data:
+            audit = cv_audit(job.get('requirements', []), facts, data['cv_evidence'],
+                             job.get('cv_version', data.get('cv_version')), data.get('cv_policy',{}), resolve, compare_requirement)
+            row['cv_match'] = audit
+            row['tool_trace'].append('audit_cv_evidence')
+            if audit['state'] == 'blocked':
+                blocked = True
+            elif audit['state'] in ('needs_information','below_coverage_threshold','no_requirements'):
+                ask('cv_evidence','Review CV requirement evidence and coverage',audit['state'])
         row['tool_trace'].append('resolve_answers')
         ids = set()
         for q in job.get('questions', []):
@@ -185,6 +202,10 @@ def plan(data, model=None):
     report = {'batch_id': batch, 'application_plans': rows, 'questions_for_user': questions,
               'review_required': True, 'submission_supported': False,
               'evidence_policy': 'Input attestations only; conflicts abstain; optional requirements never block; human review required'}
+    if analytics is not None:
+        report['outcome_analytics'] = analytics
+    if batch_limit is not None:
+        report['batch_readiness'] = review_summary(rows,questions,batch_limit)
     report['review_hash'] = hash_report(report)
     return report
 

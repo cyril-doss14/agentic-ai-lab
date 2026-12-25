@@ -1,0 +1,205 @@
+{
+  "batch_id": "fictional-career-v3",
+  "facts": {
+    "degree": {
+      "value": "MSc",
+      "source": "synthetic/transcript",
+      "verified": true
+    },
+    "future_sponsorship_required": {
+      "value": true,
+      "source": "synthetic/confirmation",
+      "verified": true
+    },
+    "project": {
+      "value": "Completed a synthetic forecasting evaluation",
+      "source": "synthetic/project-log",
+      "verified": true
+    }
+  },
+  "jobs": [
+    {
+      "company": "Example Labs",
+      "title": "Junior Analyst",
+      "location": "Example City",
+      "requisition_id": "EX-001",
+      "verified": true,
+      "is_open": true,
+      "source": "synthetic/employer/EX-001",
+      "sponsorship": {
+        "value": "offered",
+        "source": "synthetic/employer/visa",
+        "verified": true
+      },
+      "requirements": [
+        {
+          "fact": "degree",
+          "equals": "MSc",
+          "source": "synthetic/employer/requirements",
+          "verified": true
+        },
+        {
+          "fact": "project",
+          "equals": "Completed a synthetic forecasting evaluation",
+          "verified": true,
+          "source": "synthetic/employer/requirements",
+          "essential": false
+        }
+      ],
+      "questions": [
+        {
+          "id": "degree",
+          "type": "fact",
+          "fact": "degree"
+        },
+        {
+          "id": "project",
+          "type": "narrative",
+          "text": "Relevant project",
+          "fact_keys": [
+            "project"
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [],
+  "cv_version": "fictional-v1",
+  "cv_evidence": {
+    "degree": [
+      {
+        "id": "CV-EDU-1",
+        "cv_version": "fictional-v1",
+        "value": "MSc",
+        "verified": true,
+        "source": "synthetic/cv#education",
+        "section": "Education",
+        "excerpt": "MSc, Fictional University"
+      }
+    ]
+  },
+  "application_events": [
+    {
+      "application_id": "FICT-0",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-0",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v0",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/0",
+      "verified": true,
+      "status": "rejected",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-1",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-1",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v0",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/1",
+      "verified": true,
+      "status": "offer",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-2",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-2",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v0",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/2",
+      "verified": true,
+      "status": "rejected",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-3",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-3",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v0",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/3",
+      "verified": true,
+      "status": "rejected",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-4",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-4",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v1",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/4",
+      "verified": true,
+      "status": "offer",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-5",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-5",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v1",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/5",
+      "verified": true,
+      "status": "rejected",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-6",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-6",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v1",
+      "channel": "Referral",
+      "source": "synthetic/employer/status/6",
+      "verified": true,
+      "status": "rejected",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-7",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-7",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v1",
+      "channel": "Referral",
+      "source": "synthetic/employer/status/7",
+      "verified": true,
+      "status": "interview",
+      "status_date": "2026-01-10"
+    },
+    {
+      "application_id": "FICT-0",
+      "company": "Fictional Analytics",
+      "title": "Graduate Analyst",
+      "requisition_id": "FA-0",
+      "role_family": "Data analysis",
+      "cv_version": "fictional-v0",
+      "channel": "Employer site",
+      "source": "synthetic/employer/status/0",
+      "verified": true,
+      "status": "submitted",
+      "status_date": "2026-01-01",
+      "receipt": {
+        "verified": true,
+        "reference": "FICT-R0",
+        "source": "synthetic/receipt/0"
+      }
+    }
+  ]
+}
