@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+private/
+report.json
+*.pem
+*.key
+.DS_Store
