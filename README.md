@@ -52,6 +52,32 @@ python cli.py career --input examples/career_conflicting_input.json
 
 See the [agreeing attestations](examples/career_fictional_input.json), [conflicting input](examples/career_conflicting_input.json) and [conflict report](examples/career_conflict_demo.json). A conflict produces two unresolved questions in the demonstration and prevents handoff. A `verified` flag is a supplied assertion, not independent evidence verification. Changing a report invalidates its hash. The hash is an integrity check, not authentication or a digital signature. Approval never submits anything.
 
+### Career Intelligence v3: CV evidence coverage and observed outcomes
+
+**Verified posting → eligibility → CV evidence mapping → known answers → consolidated uncertainties → exact review → human handoff → separately attested receipt.** Specialist components pass structured outputs; this is a prototype, not a live multi-agent orchestrator. No external browsing, ATS form completion, submission or receipt verification is implemented.
+
+```sh
+python cli.py career --input examples/career_v3_input.json > career-v3-report.json
+# Inspect the report, then copy its review_hash.
+python cli.py career --input career-v3-report.json --approve REVIEW_HASH
+```
+
+[Fictional v3 input](examples/career_v3_input.json) · [Actual CLI output](examples/career_v3_demo.json)
+
+| Fictional example output | Result |
+|---|---:|
+| Weighted CV evidence coverage, lower–upper bound | 66.67–100% |
+| Essential requirements represented / met | 1 / 1 |
+| Observed historical applications | 8 |
+| Observed offers / rejections / interviews | 2 / 5 / 1 |
+| Offer fraction among explicit offer/rejection outcomes | 2 / 7 (0.286) |
+
+**Evidence mapping.** Supply an exact `cv_version` and `cv_evidence` mapping fact names to attested records (evidence ID, CV version, section, excerpt, source, typed value). Candidate facts must agree with same-version CV claims. Unknowns and conflicts stay explicit; old CV evidence cannot certify a new CV. Configure positive essential/optional weights (default 2/1), per-requirement weights, minimum lower-bound coverage (0–100%), and whether essential CV evidence is required. A known unmet essential criterion always blocks review; unknown essential CV evidence defaults to requiring clarification. Existing eligibility stays independently enforced. Coverage bounds show confirmed weighted matches and the maximum if every unknown became a match. They are not ATS scores or hiring probabilities.
+
+**Observed-outcome cohorts.** Provide `application_events` with stable application IDs, role/requisition, role family, CV version, channel, verified source, dated explicit status and optional separate receipt attestation. Deduplicate repeated observations, retain the latest observed status, and exclude conflicting or malformed records. Report role-family, CV-version and channel cohorts with counts and explicit denominators; suppress offer fractions for fewer than five offer/rejection cases (configurable upward). Exclude ongoing/withdrawn applications from that fraction. Do not infer missing milestones, reasons for rejection or causal effects of CVs or channels. A separate receipt source/reference is retained only as a supplied attestation, never inferred from approval.
+
+**Batch review.** Named v3 batches accept up to five roles; overflow is rejected, not silently dropped. Shared uncertain candidate facts are grouped with all role-specific question context retained. An exact snapshot hash is the sole review token; approval remains a human handoff and never submits anything. The modular evidence, CV, outcome and batch functions are a starting point for a future orchestrator, not autonomous research or employer integration.
+
 ### Credit Risk Analyst: time-aware calibration and stress testing
 
 A logistic model fits on 400 synthetic loans from months 0–11, fits an intercept-only recalibration on 200 loans from months 12–17, and evaluates 200 unseen later loans from months 18–23. Normalizers and model parameters are trained only on the training split. The calibration intercept uses only the validation split; the test labels are not used for either fit. The constant baseline is training prevalence.
@@ -95,9 +121,9 @@ Default endpoints: local Ollama-compatible `http://localhost:11434/v1`; cloud `h
 
 ## Evaluation
 
-56 automated unit and command-line tests cover:
+68 automated unit and command-line tests cover:
 
-- Career: attestation agreement/conflict, typed requirement checks, unknown questions, sponsorship, requisitions, exact approval and invalid model evidence.
+- Career: attestation agreement/conflict, typed eligibility, same-version CV mapping and coverage bounds, essential gates, receipt attestations, bounded batches, outcome-cohort deduplication, small-sample suppression and exact approval.
 - Credit risk: chronological train/validation/test separation, calibration fitting, paired bootstrap, stress scenarios, bounded tools and baseline comparison.
 - Incident: severity, anomaly suppression, ranked changes, validation, duplicate handling, dependency boundaries and model fallback.
 - CLI: three demos, review handoff, rejection of unsafe/invalid flags, provider configuration validation.
@@ -107,6 +133,7 @@ Default endpoints: local Ollama-compatible `http://localhost:11434/v1`; cloud `h
 ```text
 agents/
   career.py          Evidence resolution and batch integrity
+  career_insights.py CV audit, outcome cohorts and batch readiness
   risk.py            Dataset generation, training and evaluation
   incident.py        Anomaly detection and runbook retrieval
   provider.py        Restricted OpenAI/Groq/local model adapter
