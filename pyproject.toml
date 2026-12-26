@@ -1,5 +1,5 @@
 [project]
 name = "agentic-ai-lab"
-version = "0.3.0"
+version = "0.3.1"
 description = "Evidence-first synthetic career, risk and incident agent prototypes"
 requires-python = ">=3.10"

@@ -78,6 +78,28 @@ python cli.py career --input career-v3-report.json --approve REVIEW_HASH
 
 **Batch review.** Named v3 batches accept up to five roles; overflow is rejected, not silently dropped. Shared uncertain candidate facts are grouped with all role-specific question context retained. An exact snapshot hash is the sole review token; approval remains a human handoff and never submits anything. The modular evidence, CV, outcome and batch functions are a starting point for a future orchestrator, not autonomous research or employer integration.
 
+### Career Intelligence v0.3.1: sponsorship-first + current-authorisation experience route
+
+Opt into the dual-lane workflow with `route_policy: {"mode":"dual_lane","as_of":"2030-01-01","minimum_fit_percent":70}`. Dates and evidence in the example are entirely fictional. The legacy sponsorship-first workflow remains the default when this policy is absent.
+
+```sh
+python cli.py career --input examples/career_dual_lane_input.json > route-report.json
+# Review exact snapshot and all outstanding questions before handoff:
+python cli.py career --input route-report.json --approve REVIEW_HASH
+```
+
+[Fictional input](examples/career_dual_lane_input.json) · [Actual CLI output](examples/career_dual_lane_demo.json)
+
+| Ranked lane | Synthetic qualified roles |
+|---|---:|
+| Sponsorship-first, employer offer attested | 1 |
+| Experience, future sponsorship unavailable | 1 |
+| Experience, future sponsorship unknown | 1 |
+
+**Eligibility before ranking:** supply attested candidate `current_work_authorised`, `work_permission_expires` and `future_sponsorship_required` facts; each vacancy must attest its `work_authorisation_policy` (accepts time-limited rights, whether indefinite rights are required, whether applicants needing future sponsorship are excluded, and fixed/permanent contract type). Fixed programmes must have an attested required end date. A required period extending past current authorisation is blocked unless sponsorship is offered and coverage of that required period is explicitly attested. Expired permission, explicit exclusions or unmet essential role criteria prevent ranking, and uncertain current eligibility remains unknown rather than silently assumed.
+
+**Separate outcomes:** the sponsorship-first lane requires an attested vacancy-level offer; the experience lane requires verified current-work compatibility but explicitly retains unavailable/unknown future sponsorship. Neither is a promise of employment or sponsorship. Strong role fit uses the verified CV coverage lower bound when available, otherwise the fraction of structured requirements met; the default threshold is 70%. These are evidence diagnostics, not hiring probabilities. Rank each lane independently, privilege sponsorship-first, deduplicate roles across lanes, and never fill a daily quota with weak or ineligible vacancies. Each named batch remains capped at five roles. Known eligible roles with unknown form answers may be ranked but cannot be approved until the questions are resolved. The existing exact review hash and separately attested receipt lifecycle are unchanged. No external recruitment actions are supported.
+
 ### Credit Risk Analyst: time-aware calibration and stress testing
 
 A logistic model fits on 400 synthetic loans from months 0–11, fits an intercept-only recalibration on 200 loans from months 12–17, and evaluates 200 unseen later loans from months 18–23. Normalizers and model parameters are trained only on the training split. The calibration intercept uses only the validation split; the test labels are not used for either fit. The constant baseline is training prevalence.
@@ -121,7 +143,7 @@ Default endpoints: local Ollama-compatible `http://localhost:11434/v1`; cloud `h
 
 ## Evaluation
 
-68 automated unit and command-line tests cover:
+78 automated unit and command-line tests cover:
 
 - Career: attestation agreement/conflict, typed eligibility, same-version CV mapping and coverage bounds, essential gates, receipt attestations, bounded batches, outcome-cohort deduplication, small-sample suppression and exact approval.
 - Credit risk: chronological train/validation/test separation, calibration fitting, paired bootstrap, stress scenarios, bounded tools and baseline comparison.
@@ -134,6 +156,7 @@ Default endpoints: local Ollama-compatible `http://localhost:11434/v1`; cloud `h
 agents/
   career.py          Evidence resolution and batch integrity
   career_insights.py CV audit, outcome cohorts and batch readiness
+  career_routes.py   Attested current-work eligibility and dual-lane ranking
   risk.py            Dataset generation, training and evaluation
   incident.py        Anomaly detection and runbook retrieval
   provider.py        Restricted OpenAI/Groq/local model adapter
