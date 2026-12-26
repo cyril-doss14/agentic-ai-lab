@@ -1,0 +1,210 @@
+{
+  "batch_id": "fictional-dual-lane-demo",
+  "facts": {
+    "degree": {
+      "value": "MSc",
+      "source": "synthetic/transcript",
+      "verified": true
+    },
+    "future_sponsorship_required": {
+      "value": true,
+      "source": "synthetic/confirmation",
+      "verified": true
+    },
+    "project": {
+      "value": "Completed a synthetic forecasting evaluation",
+      "source": "synthetic/project-log",
+      "verified": true
+    },
+    "current_work_authorised": {
+      "value": true,
+      "verified": true,
+      "source": "synthetic/attestation"
+    },
+    "work_permission_expires": {
+      "value": "2031-06-01",
+      "verified": true,
+      "source": "synthetic/attestation"
+    }
+  },
+  "jobs": [
+    {
+      "company": "Example Labs",
+      "title": "Junior Analyst",
+      "location": "Example City",
+      "requisition_id": "EX-001",
+      "verified": true,
+      "is_open": true,
+      "source": "synthetic/employer/EX-001",
+      "sponsorship": {
+        "value": "offered",
+        "source": "synthetic/employer/visa",
+        "verified": true
+      },
+      "requirements": [
+        {
+          "fact": "degree",
+          "equals": "MSc",
+          "source": "synthetic/employer/requirements",
+          "verified": true
+        }
+      ],
+      "questions": [
+        {
+          "id": "degree",
+          "type": "fact",
+          "fact": "degree"
+        },
+        {
+          "id": "project",
+          "type": "narrative",
+          "text": "Relevant project",
+          "fact_keys": [
+            "project"
+          ]
+        }
+      ],
+      "work_authorisation_policy": {
+        "accepts_time_limited_rights": {
+          "value": true,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "requires_indefinite_rights": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "excludes_future_sponsorship_need": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "contract_type": {
+          "value": "permanent",
+          "verified": true,
+          "source": "synthetic/attestation"
+        }
+      }
+    },
+    {
+      "company": "Example Labs",
+      "title": "Junior Data Analyst",
+      "location": "Example City",
+      "requisition_id": "EX-002",
+      "verified": true,
+      "is_open": true,
+      "source": "synthetic/employer/EX-001",
+      "sponsorship": {
+        "value": "unavailable",
+        "verified": true,
+        "source": "synthetic/attestation"
+      },
+      "requirements": [
+        {
+          "fact": "degree",
+          "equals": "MSc",
+          "source": "synthetic/employer/requirements",
+          "verified": true
+        }
+      ],
+      "questions": [
+        {
+          "id": "degree",
+          "type": "fact",
+          "fact": "degree"
+        },
+        {
+          "id": "project",
+          "type": "narrative",
+          "text": "Relevant project",
+          "fact_keys": [
+            "project"
+          ]
+        }
+      ],
+      "work_authorisation_policy": {
+        "accepts_time_limited_rights": {
+          "value": true,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "requires_indefinite_rights": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "excludes_future_sponsorship_need": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "contract_type": {
+          "value": "permanent",
+          "verified": true,
+          "source": "synthetic/attestation"
+        }
+      }
+    },
+    {
+      "company": "Example Labs",
+      "title": "Graduate Research Analyst",
+      "location": "Example City",
+      "requisition_id": "EX-003",
+      "verified": true,
+      "is_open": true,
+      "source": "synthetic/employer/EX-001",
+      "requirements": [
+        {
+          "fact": "degree",
+          "equals": "MSc",
+          "source": "synthetic/employer/requirements",
+          "verified": true
+        }
+      ],
+      "questions": [
+        {
+          "id": "degree",
+          "type": "fact",
+          "fact": "degree"
+        },
+        {
+          "id": "project",
+          "type": "narrative",
+          "text": "Relevant project",
+          "fact_keys": [
+            "project"
+          ]
+        }
+      ],
+      "work_authorisation_policy": {
+        "accepts_time_limited_rights": {
+          "value": true,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "requires_indefinite_rights": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "excludes_future_sponsorship_need": {
+          "value": false,
+          "verified": true,
+          "source": "synthetic/attestation"
+        },
+        "contract_type": {
+          "value": "permanent",
+          "verified": true,
+          "source": "synthetic/attestation"
+        }
+      }
+    }
+  ],
+  "history": [],
+  "route_policy": {
+    "mode": "dual_lane",
+    "as_of": "2030-01-01",
+    "minimum_fit_percent": 70
+  }
+}

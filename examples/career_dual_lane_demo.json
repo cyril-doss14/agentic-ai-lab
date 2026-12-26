@@ -1,0 +1,558 @@
+{
+  "batch_id": "fictional-dual-lane-demo",
+  "application_plans": [
+    {
+      "job_key": "example labs|ex 001|",
+      "company": "Example Labs",
+      "role": "Junior Analyst",
+      "source": "synthetic/employer/EX-001",
+      "answers": {
+        "degree": {
+          "answer": "MSc",
+          "status": "verified_fact",
+          "sources": [
+            "synthetic/transcript"
+          ]
+        },
+        "project": {
+          "answer": "Completed a synthetic forecasting evaluation",
+          "status": "evidence_draft_review_required",
+          "decision_mode": "deterministic",
+          "sources": [
+            "synthetic/project-log"
+          ]
+        }
+      },
+      "eligibility": [
+        {
+          "fact": "degree",
+          "status": "met",
+          "essential": true,
+          "candidate_source": "synthetic/transcript",
+          "candidate_sources": [
+            "synthetic/transcript"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        }
+      ],
+      "tool_trace": [
+        "verify_posting",
+        "check_sponsorship",
+        "verify_current_work_authorisation",
+        "resolve_answers"
+      ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "resolved",
+          "value": "offered",
+          "sources": [
+            "synthetic/employer/visa"
+          ],
+          "ignored": 0
+        },
+        "current_work_authorised": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "work_permission_expires": {
+          "status": "resolved",
+          "value": "2031-06-01",
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "resolved",
+          "value": "MSc",
+          "sources": [
+            "synthetic/transcript"
+          ],
+          "ignored": 0
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
+      "sponsorship": {
+        "employer": "offered",
+        "source": "synthetic/employer/visa",
+        "sources": [
+          "synthetic/employer/visa"
+        ],
+        "future_need": true
+      },
+      "route_assessment": {
+        "candidate_route": "sponsorship_first",
+        "route": "sponsorship_first",
+        "eligibility_state": "currently_eligible",
+        "reason_codes": [],
+        "blocked_reasons": [],
+        "unknown_reasons": [],
+        "work_authorisation_evidence": {
+          "accepts_time_limited_rights": {
+            "status": "resolved",
+            "value": true,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "requires_indefinite_rights": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "excludes_future_sponsorship_need": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "contract_type": {
+            "status": "resolved",
+            "value": "permanent",
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "required_until": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          },
+          "sponsorship_covers_required_period": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          }
+        },
+        "future_sponsorship_state": "offered",
+        "future_sponsorship_guaranteed": false,
+        "interpretation": "Experience route is a current-work eligibility route, not a successful future sponsorship gate or promise of employment beyond current permission."
+      },
+      "fit": {
+        "percent": 100.0,
+        "basis": "structured_requirement_match_fraction",
+        "threshold": 70,
+        "strong": true
+      },
+      "route_rankable": true,
+      "status": "ready_for_review"
+    },
+    {
+      "job_key": "example labs|ex 002|",
+      "company": "Example Labs",
+      "role": "Junior Data Analyst",
+      "source": "synthetic/employer/EX-001",
+      "answers": {
+        "degree": {
+          "answer": "MSc",
+          "status": "verified_fact",
+          "sources": [
+            "synthetic/transcript"
+          ]
+        },
+        "project": {
+          "answer": "Completed a synthetic forecasting evaluation",
+          "status": "evidence_draft_review_required",
+          "decision_mode": "deterministic",
+          "sources": [
+            "synthetic/project-log"
+          ]
+        }
+      },
+      "eligibility": [
+        {
+          "fact": "degree",
+          "status": "met",
+          "essential": true,
+          "candidate_source": "synthetic/transcript",
+          "candidate_sources": [
+            "synthetic/transcript"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        }
+      ],
+      "tool_trace": [
+        "verify_posting",
+        "check_sponsorship",
+        "verify_current_work_authorisation",
+        "resolve_answers"
+      ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "resolved",
+          "value": "unavailable",
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "current_work_authorised": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "work_permission_expires": {
+          "status": "resolved",
+          "value": "2031-06-01",
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "resolved",
+          "value": "MSc",
+          "sources": [
+            "synthetic/transcript"
+          ],
+          "ignored": 0
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
+      "sponsorship": {
+        "employer": "unavailable",
+        "source": "synthetic/attestation",
+        "sources": [
+          "synthetic/attestation"
+        ],
+        "future_need": true
+      },
+      "route_assessment": {
+        "candidate_route": "experience",
+        "route": "experience",
+        "eligibility_state": "currently_eligible",
+        "reason_codes": [],
+        "blocked_reasons": [],
+        "unknown_reasons": [],
+        "work_authorisation_evidence": {
+          "accepts_time_limited_rights": {
+            "status": "resolved",
+            "value": true,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "requires_indefinite_rights": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "excludes_future_sponsorship_need": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "contract_type": {
+            "status": "resolved",
+            "value": "permanent",
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "required_until": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          },
+          "sponsorship_covers_required_period": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          }
+        },
+        "future_sponsorship_state": "unavailable",
+        "future_sponsorship_guaranteed": false,
+        "interpretation": "Experience route is a current-work eligibility route, not a successful future sponsorship gate or promise of employment beyond current permission."
+      },
+      "fit": {
+        "percent": 100.0,
+        "basis": "structured_requirement_match_fraction",
+        "threshold": 70,
+        "strong": true
+      },
+      "route_rankable": true,
+      "status": "ready_for_review"
+    },
+    {
+      "job_key": "example labs|ex 003|",
+      "company": "Example Labs",
+      "role": "Graduate Research Analyst",
+      "source": "synthetic/employer/EX-001",
+      "answers": {
+        "degree": {
+          "answer": "MSc",
+          "status": "verified_fact",
+          "sources": [
+            "synthetic/transcript"
+          ]
+        },
+        "project": {
+          "answer": "Completed a synthetic forecasting evaluation",
+          "status": "evidence_draft_review_required",
+          "decision_mode": "deterministic",
+          "sources": [
+            "synthetic/project-log"
+          ]
+        }
+      },
+      "eligibility": [
+        {
+          "fact": "degree",
+          "status": "met",
+          "essential": true,
+          "candidate_source": "synthetic/transcript",
+          "candidate_sources": [
+            "synthetic/transcript"
+          ],
+          "requirement_source": "synthetic/employer/requirements"
+        }
+      ],
+      "tool_trace": [
+        "verify_posting",
+        "check_sponsorship",
+        "verify_current_work_authorisation",
+        "resolve_answers"
+      ],
+      "evidence_audit": {
+        "future_sponsorship_required": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/confirmation"
+          ],
+          "ignored": 0
+        },
+        "employer_sponsorship": {
+          "status": "missing_or_unverified",
+          "value": null,
+          "sources": [],
+          "ignored": 1
+        },
+        "current_work_authorised": {
+          "status": "resolved",
+          "value": true,
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "work_permission_expires": {
+          "status": "resolved",
+          "value": "2031-06-01",
+          "sources": [
+            "synthetic/attestation"
+          ],
+          "ignored": 0
+        },
+        "degree": {
+          "status": "resolved",
+          "value": "MSc",
+          "sources": [
+            "synthetic/transcript"
+          ],
+          "ignored": 0
+        },
+        "project": {
+          "status": "resolved",
+          "value": "Completed a synthetic forecasting evaluation",
+          "sources": [
+            "synthetic/project-log"
+          ],
+          "ignored": 0
+        }
+      },
+      "sponsorship": {
+        "employer": "unknown",
+        "source": null,
+        "sources": [],
+        "future_need": true
+      },
+      "route_assessment": {
+        "candidate_route": "experience",
+        "route": "experience",
+        "eligibility_state": "currently_eligible",
+        "reason_codes": [],
+        "blocked_reasons": [],
+        "unknown_reasons": [],
+        "work_authorisation_evidence": {
+          "accepts_time_limited_rights": {
+            "status": "resolved",
+            "value": true,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "requires_indefinite_rights": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "excludes_future_sponsorship_need": {
+            "status": "resolved",
+            "value": false,
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "contract_type": {
+            "status": "resolved",
+            "value": "permanent",
+            "sources": [
+              "synthetic/attestation"
+            ],
+            "ignored": 0
+          },
+          "required_until": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          },
+          "sponsorship_covers_required_period": {
+            "status": "missing_or_unverified",
+            "value": null,
+            "sources": [],
+            "ignored": 1
+          }
+        },
+        "future_sponsorship_state": "unknown",
+        "future_sponsorship_guaranteed": false,
+        "interpretation": "Experience route is a current-work eligibility route, not a successful future sponsorship gate or promise of employment beyond current permission."
+      },
+      "fit": {
+        "percent": 100.0,
+        "basis": "structured_requirement_match_fraction",
+        "threshold": 70,
+        "strong": true
+      },
+      "route_rankable": true,
+      "status": "ready_for_review"
+    }
+  ],
+  "questions_for_user": [],
+  "review_required": true,
+  "submission_supported": false,
+  "evidence_policy": "Input attestations only; conflicts abstain; optional requirements never block; human review required",
+  "route_policy": {
+    "mode": "dual_lane",
+    "as_of": "2030-01-01",
+    "minimum_fit_percent": 70
+  },
+  "ranked_routes": {
+    "order": [
+      "sponsorship_first",
+      "experience"
+    ],
+    "lanes": {
+      "sponsorship_first": [
+        {
+          "job_key": "example labs|ex 001|",
+          "fit_percent": 100.0,
+          "status": "ready_for_review",
+          "future_sponsorship_state": "offered",
+          "rank": 1
+        }
+      ],
+      "experience": [
+        {
+          "job_key": "example labs|ex 002|",
+          "fit_percent": 100.0,
+          "status": "ready_for_review",
+          "future_sponsorship_state": "unavailable",
+          "rank": 1
+        },
+        {
+          "job_key": "example labs|ex 003|",
+          "fit_percent": 100.0,
+          "status": "ready_for_review",
+          "future_sponsorship_state": "unknown",
+          "rank": 2
+        }
+      ]
+    },
+    "qualified_count": 3,
+    "interpretation": "Ranked separately using recorded evidence coverage, not ATS probability. No quota filling; verify each role. Approval never submits."
+  },
+  "batch_readiness": {
+    "workflow": [
+      "verified_open_posting",
+      "eligibility_and_cv_evidence",
+      "prepare_known_answers",
+      "resolve_unknowns",
+      "review_exact_snapshot",
+      "human_handoff",
+      "separately_attested_receipt"
+    ],
+    "batch_limit": 5,
+    "role_count": 3,
+    "status_counts": {
+      "ready_for_review": 3
+    },
+    "consolidated_questions": [],
+    "approval_available": true,
+    "submission_supported": false,
+    "receipt_policy": "Receipt evidence is independent of approval; never infer submission or receipt from a plan."
+  },
+  "review_hash": "a585a2e4ba55a9d3029088e9f47bb9017998b57c2bad54300d9dcc044d3602fe"
+}
