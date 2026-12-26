@@ -1,6 +1,7 @@
 """Career evidence resolver and review-only batch planner. Does not submit."""
 import hashlib, json, re
 from .career_insights import cv_audit, funnel, review_summary
+from .career_routes import route_policy, assess, fit, rank
 
 def canon(x):
     return re.sub('[^a-z0-9]+', ' ', str(x).casefold()).strip()
@@ -86,7 +87,8 @@ def plan(data, model=None):
     batch = data['batch_id']
     if not isinstance(batch, str) or not batch.strip():
         raise ValueError('Named batch required')
-    batch_limit = data.get('batch_limit',5) if any(x in data for x in ('batch_limit','cv_evidence','application_events')) else None
+    dual = route_policy(data['route_policy']) if 'route_policy' in data else None
+    batch_limit = data.get('batch_limit',5) if any(x in data for x in ('batch_limit','cv_evidence','application_events','route_policy')) else None
     if batch_limit is not None and (type(batch_limit) is not int or not 1 <= batch_limit <= 5 or len(data['jobs'])>batch_limit):
         raise ValueError('V3 named batches contain at most five roles; split the batch instead of silently dropping roles')
     facts = data.get('facts', {})
@@ -136,7 +138,15 @@ def plan(data, model=None):
         employer = offer['value'] if offer['value'] in ('offered', 'unavailable') else 'unknown'
         row['sponsorship'] = {'employer': employer, 'source': offer['sources'][0] if offer['sources'] else None,
                               'sources': offer['sources'], 'future_need': need['value']}
-        if type(need['value']) is not bool:
+        if dual is not None:
+            route = assess(job, dual, candidate, employer, need, resolve)
+            row['route_assessment'] = route
+            row['tool_trace'].append('verify_current_work_authorisation')
+            if route['blocked_reasons']:
+                blocked = True
+            for reason in route['unknown_reasons']:
+                ask('work_authorisation:'+reason, 'Verify work-authorisation eligibility: '+reason, reason)
+        elif type(need['value']) is not bool:
             ask('future_sponsorship', 'Confirm future sponsorship need', need['status'])
         elif need['value'] and employer == 'unavailable':
             blocked = True
@@ -164,6 +174,11 @@ def plan(data, model=None):
                 blocked = True
             elif audit['state'] in ('needs_information','below_coverage_threshold','no_requirements'):
                 ask('cv_evidence','Review CV requirement evidence and coverage',audit['state'])
+        if dual is not None:
+            row['fit'] = fit(row,dual)
+            if not row['fit']['strong']:
+                ask('fit','Verify sufficient role-specific evidence before ranking','below_fit_threshold_or_unknown')
+            row['route_rankable'] = not blocked and not pending
         row['tool_trace'].append('resolve_answers')
         ids = set()
         for q in job.get('questions', []):
@@ -204,6 +219,9 @@ def plan(data, model=None):
               'evidence_policy': 'Input attestations only; conflicts abstain; optional requirements never block; human review required'}
     if analytics is not None:
         report['outcome_analytics'] = analytics
+    if dual is not None:
+        report['route_policy'] = dual
+        report['ranked_routes'] = rank(rows)
     if batch_limit is not None:
         report['batch_readiness'] = review_summary(rows,questions,batch_limit)
     report['review_hash'] = hash_report(report)
